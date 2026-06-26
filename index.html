@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📂 RAG 문서 기반 AI 챗봇</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📂 RAG 문서 기반 AI 챗봇</h1>
+            <p>로컬 LLM(Ollama)을 사용한 문서 검색 답변 시스템</p>
+        </header>
+
+        <main class="main-content">
+            <section class="upload-section">
+                <h2>📤 문서 업로드</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".txt,.pdf,.md" hidden>
+                    <label for="fileInput" class="upload-label">
+                        <span class="icon">📄</span>
+                        <span class="text">파일을 여기 놓거나 클릭하여 선택</span>
+                        <span class="hint">(TXT, PDF, MD 지원)</span>
+                    </label>
+                </div>
+                <div id="uploadStatus" class="status-message"></div>
+                <button id="clearBtn" class="btn btn-secondary">🗑️ 초기화</button>
+            </section>
+
+            <section class="chat-section">
+                <h2>💬 질문하기</h2>
+                <div id="chatMessages" class="chat-messages">
+                    <div class="message system-message">
+                        <p>⚙️ 로컬 서버에 연결하세요</p>
+                    </div>
+                </div>
+                <div class="server-config">
+                    <input type="text" id="serverUrl" placeholder="http://localhost:8000" class="server-input">
+                    <button id="connectBtn" class="btn btn-secondary">🔗 연결</button>
+                </div>
+                <div class="chat-input-area">
+                    <input type="text" id="chatInput" placeholder="질문을 입력하세요..." class="chat-input">
+                    <button id="sendBtn" class="btn btn-primary">전송</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>✅ 모든 데이터는 로컬 처리 | 외부 전송 없음</p>
+            <p id="connectionStatus" style="color: #999; font-size: 12px;">상태: 연결 대기 중...</p>
+        </footer>
+    </div>
+
+    <script src="chatbot.js"></script>
+</body>
+</html>
